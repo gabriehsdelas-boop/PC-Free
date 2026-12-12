@@ -1,0 +1,23 @@
+services:
+  windows:
+    image: dockurr/windows:latest
+    container_name: starkcloud-windows
+    environment:
+      VERSION: "10"
+      USERNAME: ${WINDOWS_USERNAME}
+      PASSWORD: ${WINDOWS_PASSWORD}
+      RAM_SIZE: "8G"
+      CPU_CORES: "4"
+      DISK_SIZE: "64G"
+    ports:
+      - "8006:8006"
+      - "3389:3389/tcp"
+    volumes:
+      - windows-data:/storage
+    devices:
+      - "/dev/kvm:/dev/kvm"
+    restart: unless-stopped
+    stop_grace_period: 2m
+
+volumes:
+  windows-data:

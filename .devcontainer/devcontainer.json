@@ -1,0 +1,56 @@
+{
+
+  "name": "PC-Free Windows Cloud",
+
+  "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu",
+
+  "features": {
+
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+
+      "version": "latest",
+
+      "moby": true
+
+    }
+
+  },
+
+  "runArgs": ["--privileged"],
+
+  "overrideCommand": false,
+
+  "forwardPorts": [8006, 3389],
+
+  "portsAttributes": {
+
+    "8006": {
+
+      "label": "Stark Cloud Windows",
+
+      "protocol": "https",
+
+      "visibility": "private",
+
+      "onAutoForward": "notify"
+
+    },
+
+    "3389": {
+
+      "label": "Windows RDP",
+
+      "protocol": "tcp",
+
+      "visibility": "private",
+
+      "onAutoForward": "silent"
+
+    }
+
+  },
+
+  "postCreateCommand": "docker version"
+
+}
+
